@@ -13,7 +13,11 @@ spec:
     resources:
       requests:
         cpu: 50m
-        memory: 52Mi
+        memory: 64Mi
+      # LE: Add limits to fix linting error.
+      limits:
+        cpu: 100m
+        memory: 128Mi
     # For the probes I have explicty listed all the default fields with default settings
     # https://kubernetes.io/docs/tasks/configure-pod-container/configure-liveness-readiness-startup-probes/#configure-probes
     livenessProbe:
